@@ -1,2 +1,2 @@
-0 * * * * /bin/sh "$HOME/Documents/code/dotfiles/jobs/rsrch.sh"
-0 * * * * /bin/sh "$HOME/Documents/code/dotfiles/jobs/engblogs.sh"
+0 * * * * /bin/sh "$HOME/.local/share/feed-jobs/rsrch.sh"
+0 * * * * /bin/sh "$HOME/.local/share/feed-jobs/engblogs.sh"

@@ -141,6 +141,7 @@ run to `~/.cron`. Install the tracked schedule only after confirming both projec
 directories and their private environment files exist:
 
 ```sh
+sh jobs/install.sh
 crontab jobs/crontab
 ```
 

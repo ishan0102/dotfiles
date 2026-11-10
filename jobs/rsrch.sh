@@ -9,5 +9,5 @@ mkdir -p "$HOME/.cron"
 exec > "$HOME/.cron/rsrch.log" 2>&1
 
 printf 'Started: %s\n' "$(date)"
-cd "$HOME/Documents/code/websites/rsrch.space/scripts"
-exec uv run --python .venv/bin/python main.py
+cd "$HOME/.local/share/feed-jobs/rsrch"
+exec .venv/bin/python -u main.py

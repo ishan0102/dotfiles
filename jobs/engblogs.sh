@@ -9,5 +9,5 @@ mkdir -p "$HOME/.cron"
 exec > "$HOME/.cron/engblogs.log" 2>&1
 
 printf 'Started: %s\n' "$(date)"
-cd "$HOME/Documents/code/websites/engblogs.dev/scripts"
-exec uv run hourly.py
+cd "$HOME/.local/share/feed-jobs/engblogs"
+exec .venv/bin/python -u hourly.py
