@@ -1,13 +1,4 @@
 #!/bin/sh
-
-set -eu
-
-PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-export PATH
-
-mkdir -p "$HOME/.cron"
-exec > "$HOME/.cron/engblogs.log" 2>&1
-
-printf 'Started: %s\n' "$(date)"
-cd "$HOME/.local/share/feed-jobs/engblogs"
-exec .venv/bin/python -u hourly.py
+# Ingestion is owned by engblogs.timer on the devbox. Keep this harmless
+# for old crontabs; jobs/install.sh must not resurrect the Mac importer.
+printf "%s\n" "engblogs moved to devbox: systemctl --user status engblogs.timer"
