@@ -39,10 +39,11 @@ directory. Remote machines use the shared zsh or Bash modules plus Git, tmux,
 Vim, and input configuration. There is no second remote copy to keep
 synchronized.
 
-`backupmac` copies only `~/Documents/code`, `~/dotfiles`, and `~/happenstance` to
+`backupmac` copies only `~/Documents/projects`, `~/dotfiles`, and `~/happenstance` to
 `~/documents/mac-backup` on the host configured by `DEVBOX_IP`. It excludes
 Git internals, dependency caches, and Happenstance iOS build output. It does
-not delete remote files.
+not delete remote files. The local `projects` folder maps to the existing
+remote `mac-backup/code` folder so a rename does not create a second backup.
 Use `backupmac --dry-run` to preview a run. Historical work, UT material, and
 other static files belong in `~/documents/library` on the devbox and are not
 part of recurring Mac backups.

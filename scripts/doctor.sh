@@ -163,8 +163,8 @@ for command_name in git zsh bash fzf rg tmux uv; do
 done
 
 if [ "$profile" = mac ]; then
-  [ -d "$HOME/Documents/code/rsrch.space/scripts" ] || warn 'rsrch job directory is missing'
-  [ -d "$HOME/Documents/code/engblogs.dev/scripts" ] || warn 'engblogs job directory is missing'
+  [ -d "$HOME/Documents/projects/rsrch.space/scripts" ] || warn 'rsrch job directory is missing'
+  [ -d "$HOME/Documents/projects/engblogs.dev/scripts" ] || warn 'engblogs job directory is missing'
 
   if command -v rustc >/dev/null 2>&1; then
     if ! /bin/sh -c 'rustc --version >/dev/null 2>&1' >/dev/null 2>&1; then

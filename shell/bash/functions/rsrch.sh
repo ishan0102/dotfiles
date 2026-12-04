@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 
 rsrch() {
-    local project_dir="$HOME/Documents/code/rsrch.space/scripts"
+    local project_dir="$HOME/Documents/projects/rsrch.space/scripts"
     if [ ! -d "$project_dir" ]; then
         printf 'rsrch: directory not found: %s\n' "$project_dir" >&2
         return 1

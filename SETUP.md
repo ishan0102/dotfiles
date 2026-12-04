@@ -138,10 +138,12 @@ commands.
 Use this layout on the Mac:
 
 - `~/dotfiles`: this repository and linked shell/editor configuration.
-- `~/Documents/code/<repo>`: personal code; no separate websites, ML, or projects tiers.
+- `~/Documents/projects/<repo>`: personal code; no separate websites, ML, or projects tiers.
 - `~/happenstance`: company code.
-- `~/Documents/personal`: documents, finance, family, health, and photography.
+- `~/Documents/personal`: documents, family, health, and photography.
 - Company offers/equity belong directly in `personal/documents/<company>`.
+- Taxes and investments also live under `personal/documents`; use lowercase
+  hyphens for document names. There is no separate `personal/finance` folder.
 - `~/Documents/literature`: local reading library.
 
 Historical UT/work archives live in Google Drive and devbox `~/documents/library`.
@@ -152,14 +154,15 @@ After cloning this repo to `~/dotfiles`, run the normal link/doctor steps above.
 Restore private SSH/Tailscale access and ignored environment files separately;
 do not put credentials in Git. A renamed checkout may need `git worktree repair`
 and its Python environment entry points refreshed. Reopen saved editor/Codex
-projects from `~/Documents/code`; old recent-project entries may still remember the former
+projects from `~/Documents/projects`; old recent-project entries may still remember the former
 location.
 
 ### Weekly backup
 
-`backupmac` copies `~/Documents/code`, `~/dotfiles`, and `~/happenstance` to devbox
-`~/documents/mac-backup`. `scripts/backup-weekly.sh` also copies documents,
-finance, family, and health to `~/documents/personal-backup`, plus Codex task
+`backupmac` copies `~/Documents/projects`, `~/dotfiles`, and `~/happenstance` to devbox
+`~/documents/mac-backup` (local `projects` continues using the existing remote
+`code` folder). `scripts/backup-weekly.sh` also copies documents,
+family and health to `~/documents/personal-backup`, plus Codex task
 definitions to `~/documents/library/backup-records/codex-automations`.
 Neither command deletes destination files. Dependency caches, Git internals,
 and Happenstance iOS build output are excluded; Git remotes preserve committed
@@ -181,10 +184,12 @@ or dry run does not establish that a backup finished.
    Don't assume signing in restores local scheduling or original chat context.
    Reattach tasks to the appropriate chats and verify required connections and
    local paths. Enable each schedule on only one Mac to avoid duplicate runs.
-2. Photo sync: set up `~/Documents/code/ishanOS` and its Python environment, restore the
+2. Photo sync: set up `~/Documents/projects/ishanOS` and its Python environment, restore the
    library at `~/Documents/personal/photography`, then run
-   `~/Documents/code/ishanOS/scripts/install-photo-sync`. The login agent runs every 15
-   minutes. Devbox's independent Outtakes backup timer copies photos to Drive.
+   `~/Documents/projects/ishanOS/scripts/install-photo-sync`. The login agent runs every 15
+   minutes. Published previews and the face index live under
+   `~/Library/Application Support/Outtakes/{published,faces}`. Devbox's
+   independent photo backup copies photos to Drive.
 3. SD-card prompts: the local `me.outtakes.card-prompt` agent uses
    `~/Library/Application Support/Outtakes/card-prompt`. Restore that helper
    and its launch agent explicitly if wanted; it is not installed by dotfiles.

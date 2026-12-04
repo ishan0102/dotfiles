@@ -11,14 +11,18 @@ if ! mkdir "$state/running" 2>/dev/null; then
 fi
 trap 'rmdir "$state/running"' EXIT
 trap 'exit 1' HUP INT TERM
-for source in "$HOME/Documents/code" "$HOME/dotfiles" "$HOME/happenstance" "$HOME/Documents/personal/documents" "$HOME/Documents/personal/finance" "$HOME/Documents/personal/family" "$HOME/Documents/personal/health"; do
+for source in "$HOME/Documents/projects" "$HOME/dotfiles" "$HOME/happenstance" "$HOME/Documents/personal/documents" "$HOME/Documents/personal/family" "$HOME/Documents/personal/health"; do
     test -d "$source" || { printf 'Missing backup source: %s\n' "$source" >&2; exit 1; }
 done
 ssh -o BatchMode=yes -o ConnectTimeout=10 "$host" 'umask 077; mkdir -p "$HOME/documents/mac-backup" "$HOME/documents/personal-backup" "$HOME/documents/library/backup-records/codex-automations"'
 export RSYNC_RSH='ssh -o BatchMode=yes -o ConnectTimeout=10'
-rsync -az --stats --exclude=.git/ --exclude=node_modules/ --exclude=venv/ --exclude=.venv/ --exclude=__pycache__/ --exclude=.next/ --exclude=/happenstance/happenstance-ios/build/ \
-    "$@" "$HOME/Documents/code" "$HOME/dotfiles" "$HOME/happenstance" "$host:documents/mac-backup/"
-rsync -az --stats "$@" "$HOME/Documents/personal/documents" "$HOME/Documents/personal/finance" "$HOME/Documents/personal/family" "$HOME/Documents/personal/health" "$host:documents/personal-backup/"
+for source in "$HOME/Documents/projects" "$HOME/dotfiles" "$HOME/happenstance"; do
+    destination=${source##*/}
+    [ "$destination" != projects ] || destination=code
+    rsync -az --stats --exclude=.git/ --exclude=node_modules/ --exclude=venv/ --exclude=.venv/ --exclude=__pycache__/ --exclude=.next/ --exclude=/happenstance-ios/build/ \
+        "$@" "$source/" "$host:documents/mac-backup/$destination/"
+done
+rsync -az --stats "$@" "$HOME/Documents/personal/documents" "$HOME/Documents/personal/family" "$HOME/Documents/personal/health" "$host:documents/personal-backup/"
 if test -d "$HOME/.codex/automations"; then
     rsync -az --stats "$@" --include='*/' --include=automation.toml --exclude='*' "$HOME/.codex/automations/" "$host:documents/library/backup-records/codex-automations/"
 fi

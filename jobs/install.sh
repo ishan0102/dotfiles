@@ -4,7 +4,7 @@ set -eu
 umask 077
 jobs=$(cd "$(dirname "$0")" && pwd)
 runtime="$HOME/.local/share/feed-jobs"
-sites="$HOME/Documents/code"
+sites="$HOME/Documents/projects"
 mkdir -p "$runtime/rsrch"
 cp "$jobs/rsrch.sh" "$jobs/engblogs.sh" "$runtime/"
 cp "$sites/rsrch.space/scripts/main.py" "$sites/rsrch.space/scripts/requirements.txt" "$sites/rsrch.space/scripts/.env" "$runtime/rsrch/"
