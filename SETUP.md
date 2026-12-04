@@ -133,20 +133,68 @@ history. Merge Bash history only once per source snapshot, keeping older Bash
 entries before newer zsh entries so Up-arrow and Ctrl-R prioritize recent
 commands.
 
-## Scheduled jobs
+## Files, backups, and scheduled tasks
 
-The `jobs/` directory contains independent macOS cron runners. Each runner sets
-its own minimal `PATH`, changes to its project directory, and writes the latest
-run to `~/.cron`. Install the tracked schedule only after confirming both project
-directories and their private environment files exist:
+Use this layout on the Mac:
 
-```sh
-sh jobs/install.sh
-crontab jobs/crontab
-```
+- `~/dotfiles`: this repository and linked shell/editor configuration.
+- `~/code/<repo>`: personal code; no separate websites, ML, or projects tiers.
+- `~/happenstance`: company code.
+- `~/Documents/personal`: documents, finance, family, health, and photography.
+- Company offers/equity belong directly in `personal/documents/<company>`.
+- `~/Documents/literature`: local reading library.
 
-These jobs are workstation-specific and should be skipped for the `remote`
-profile.
+Historical UT/work archives live in Google Drive and devbox `~/documents/library`.
+Do not recreate old local `Documents/work` or `Documents/code` folders. On devbox,
+active personal checkouts use `~/documents/projects`; Mac backup copies are separate.
+
+After cloning this repo to `~/dotfiles`, run the normal link/doctor steps above.
+Restore private SSH/Tailscale access and ignored environment files separately;
+do not put credentials in Git. A renamed checkout may need `git worktree repair`
+and its Python environment entry points refreshed. Reopen saved editor/Codex
+projects from `~/code`; old recent-project entries may still remember the former
+location.
+
+### Weekly backup
+
+`backupmac` copies `~/code`, `~/dotfiles`, and `~/happenstance` to devbox
+`~/documents/mac-backup`. `scripts/backup-weekly.sh` also copies documents,
+finance, family, and health to `~/documents/personal-backup`, plus Codex task
+definitions to `~/documents/library/backup-records/codex-automations`.
+Neither command deletes destination files. Dependency caches, Git internals,
+and Happenstance iOS build output are excluded; Git remotes preserve committed
+history. Static archives and photo libraries use their separate backups.
+
+Preview with `scripts/backup-weekly.sh --dry-run`. The Codex task **Weekly Mac
+backup** runs Sundays at 10 AM in the computer's local timezone (currently
+America/Chicago). It requires this Mac, Codex, and devbox connectivity. Check
+`~/.local/state/mac-backup/last-success` and the task result; a scheduled run
+or dry run does not establish that a backup finished.
+
+### Restore scheduled work on a new Mac
+
+1. In Codex Scheduled, verify existing tasks before recreating any. Their saved
+   definitions are in `~/.codex/automations/*/automation.toml`; use the private
+   backup to recover prompts and schedules. A verified recovery ZIP is also in
+   Google Drive → Personal → Documents → Codex automation definitions.zip.
+   Preserve paused tasks as paused.
+   Don't assume signing in restores local scheduling or original chat context.
+   Reattach tasks to the appropriate chats and verify required connections and
+   local paths. Enable each schedule on only one Mac to avoid duplicate runs.
+2. Photo sync: set up `~/code/ishanOS` and its Python environment, restore the
+   library at `~/Documents/personal/photography`, then run
+   `~/code/ishanOS/scripts/install-photo-sync`. The login agent runs every 15
+   minutes. Devbox's independent Outtakes backup timer copies photos to Drive.
+3. SD-card prompts: the local `me.outtakes.card-prompt` agent uses
+   `~/Library/Application Support/Outtakes/card-prompt`. Restore that helper
+   and its launch agent explicitly if wanted; it is not installed by dotfiles.
+4. Feed jobs: inspect the current crontab and devbox timers before installing
+   anything. Engblogs ingestion is on devbox; do not recreate its obsolete Mac
+   cron. `jobs/install.sh` installs the separate local rsrch runtime if needed.
+
+Keep personal projects and private runtime credentials available before enabling
+jobs. Do not copy live databases, caches, or an entire application profile just
+to recover a schedule.
 
 ## macOS preferences
 
@@ -182,14 +230,9 @@ For a remote machine, append:
 > copy. If zsh is unavailable, install only a minimal Bash fallback. Skip
 > unsupported pieces and all workstation-specific jobs, aliases, and paths.
 
-## Remaining migration work
+## Verify before retiring the old Mac
 
-The shell migration, shared configuration, editor inventory, macOS preference
-record, scheduled-job split, linking helper, and doctor are complete. Remaining
-work should use a small number of milestone commits:
-
-1. Decide which optional tools from the package audit need another manifest.
-2. Repair or remove the package-health items in `packages/README.md`.
-
-The Mac and remote link profiles have passed fresh temporary-home simulations.
-Both shell profiles also passed syntax checks and interactive startup checks.
+Open fresh login and non-login shells, run `scripts/doctor.sh mac`, check Git
+identity/signing, preview the weekly backup, and confirm photo-sync and Codex
+Scheduled results. Verify private data is restored before emptying old backups.
+Disable duplicate schedules on the old Mac only after the replacement works.
