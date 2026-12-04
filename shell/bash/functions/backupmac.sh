@@ -8,7 +8,7 @@ backupmac() {
     fi
 
     local source_dir
-    for source_dir in "$HOME/code" "$HOME/dotfiles" "$HOME/happenstance"; do
+    for source_dir in "$HOME/Documents/code" "$HOME/dotfiles" "$HOME/happenstance"; do
         if [ ! -d "$source_dir" ]; then
             printf 'backupmac: source directory not found: %s\n' "$source_dir" >&2
             return 1
@@ -27,7 +27,7 @@ backupmac() {
         --exclude=node_modules/ \
         --exclude=/happenstance/happenstance-ios/build/ \
         "$@" \
-        "$HOME/code" \
+        "$HOME/Documents/code" \
         "$HOME/dotfiles" \
         "$HOME/happenstance" \
         "$DEVBOX_IP:~/documents/mac-backup"
